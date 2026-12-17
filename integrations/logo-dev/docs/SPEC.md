@@ -16,7 +16,7 @@ The publishable key can be omitted for search, profiles, and image downloads. CD
 | `download_brand_image` | Calls `GET /v2/brands/logo` or `/v2/brands/brandmark`, then provides the signed file for download with its actual metadata. Supports JPG, PNG, WebP, size, and light/dark theme; PNG is the download default. |
 | `describe_brand` | Deprecated legacy `GET /describe/{domain}`. Retains its original input/output contract and invocation handler for accounts already enabled for Describe. Use `lookup_brand` for current profiles. Missing data needed by its legacy output is reported as an error. |
 
-Tool groups separate Logo CDN, Brand API, and Search API. Search and brand requests consume API credits. Legacy Describe is restricted to enabled accounts. No suitable public account/profile/self endpoint is documented, so the integration does not invent an identity tool.
+Tool groups separate Logo CDN, Brand API, and Search API. Search and brand requests consume API credits. Legacy Describe is restricted to enabled accounts. `GET /v2/account` returns only the plan and API credit balances, with no user or team identity, so the integration has no identity tool.
 
 ## Images and status handling
 
@@ -26,7 +26,7 @@ A download uses the provider's signed asset URL, with the selected rendering par
 
 A ready v2 response returns its actual profile or image. A `202` returns `not_indexed` with retry guidance. Retry after `metadata.pending.retry_after_seconds` and stop after `expires_in_seconds`. A documented `404` lookup miss returns `not_found`; image misses can also mean the brand lacks a logo or brandmark. Other API errors retain provider messages and error codes. Malformed required response data is an error, without invented IDs, statuses, descriptions, or timestamps.
 
-CDN sizing uses whole pixels up to 800; retina doubles the rendered resolution. The dark theme requires PNG or WebP. Commercial use on the free plan may require Logo.dev attribution. The provider exposes webhook management and a separate private-beta Transaction API; neither is implemented here.
+CDN sizing uses whole pixels up to 800; retina doubles the rendered resolution. The dark theme requires PNG or WebP. Commercial projects on the free Community plan must show a visible link to Logo.dev. The provider also offers Transaction (`GET /v2/merchant`, on the same API with the same secret key) and webhook management. Neither is implemented here.
 
 ## Official references
 

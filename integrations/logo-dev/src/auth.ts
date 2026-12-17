@@ -15,7 +15,7 @@ export let auth = SlateAuth.create()
     inputSchema: z.object({
       secretKey: z
         .string()
-        .describe('Logo.dev secret key (sk_...). Required for search and describe endpoints.'),
+        .describe('Logo.dev secret key (sk_...). Required by every tool except get_logo_url.'),
       publishableKey: z
         .string()
         .optional()
